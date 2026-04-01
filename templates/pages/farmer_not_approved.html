@@ -1,0 +1,27 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Pending Approval - Farm to Home{% endblock %}
+
+{% block content %}
+<div class="form-container text-center">
+    <i class="fas fa-clock fa-4x mb-25 text-secondary" aria-hidden="true"></i>
+    <h1>Approval Pending</h1>
+    <p class="mt-20 text-muted">
+        Thank you for joining Farm2Home! Our administrators are currently reviewing your farmer application and ID proof.
+    </p>
+    <p class="mt-15 text-muted small">
+        This usually takes 24-48 hours. We'll send you an email once your profile is activated and you can start listing products.
+    </p>
+    <div class="mt-40">
+        <a href="{{ url_for('shop.home') }}" class="btn btn-primary">Go to Home</a>
+        <a href="{{ url_for('shop.contact') }}" class="btn btn-outline ml-10">Contact Support</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+    .ml-10 { margin-left: 10px; }
+    .text-secondary { color: var(--secondary); }
+</style>
+{% endblock %}

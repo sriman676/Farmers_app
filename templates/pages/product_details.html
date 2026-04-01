@@ -1,0 +1,93 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}{{ product.name }} - Farm to Home{% endblock %}
+
+{% block content %}
+<div class="product-detail-wrapper">
+    <div class="product-main mt-30">
+        <div class="product-gallery">
+            <img src="{{ url_for('static', filename=product.image_path) if product.image_path else 'https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&q=80&w=600' }}" alt="{{ product.name }}">
+        </div>
+        <div class="product-info-panel">
+            <div class="category-tag">{{ product.category }}</div>
+            <h1>{{ product.name }}</h1>
+            <p class="farmer-link">Grown with care by <a href="#" class="text-secondary">{{ product.farmer.farm_name }}</a></p>
+            <div class="price-strip">
+                <span class="price-val">${{ "%.2f"|format(product.price_per_kg) }}/kg</span>
+                <span class="stock-status {{ 'in-stock' if product.quantity_available > 0 else 'out-of-stock' }}">
+                    {{ product.quantity_available }} kg available
+                </span>
+            </div>
+            <div class="product-description">
+                <h3 class="mb-10">Description</h3>
+                <p>{{ product.description or 'No description available for this fresh produce.' }}</p>
+                <ul class="product-meta mt-20">
+                    <li><i class="fas fa-calendar-check text-secondary"></i> <strong>Harvest Date:</strong> {{ product.harvest_date.strftime('%B %d, %Y') }}</li>
+                    <li><i class="fas fa-map-marker-alt text-secondary"></i> <strong>Farm Location:</strong> {{ product.farmer.farm_location }}</li>
+                </ul>
+            </div>
+            <form action="{{ url_for('shop.add_to_cart', product_id=product.id) }}" method="POST" class="add-to-cart-form mt-20">
+                <div class="form-group mb-20">
+                    <label for="id_qty">Quantity (kg):</label>
+                    <input type="number" id="id_qty" name="quantity" value="1.0" min="0.1" step="0.1" max="{{ product.quantity_available }}">
+                </div>
+                <div class="action-btns">
+                    <button type="submit" class="btn btn-primary">Add to Cart</button>
+                    <button type="button" class="btn btn-outline">Pre-Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <section class="reviews-section mt-80 pt-50">
+        <h2 class="mb-30">Customer Reviews ({{ reviews|length }})</h2>
+        <div class="reviews-container">
+            {% for review in reviews %}
+                <div class="review-card">
+                    <div class="review-header section-header">
+                        <span class="reviewer font-bold">{{ review.user.name }}</span>
+                        <div class="stars" aria-label="Rating: {{ review.rating }} out of 5 stars">
+                            {% for i in range(review.rating) %}<i class="fas fa-star"></i>{% endfor %}
+                            {% for i in range(5 - review.rating) %}<i class="far fa-star"></i>{% endfor %}
+                        </div>
+                    </div>
+                    <p class="review-text">{{ review.comment }}</p>
+                    <small class="review-date text-muted d-block mt-10">{{ review.created_at.strftime('%Y-%m-%d') }}</small>
+                </div>
+            {% else %}
+                <p>No reviews yet. Be the first to share your experience!</p>
+            {% endfor %}
+            
+            {% if current_user.is_authenticated %}
+            <div class="submit-review mt-50">
+                <h3 class="mb-20">Write a Review</h3>
+                <form action="{{ url_for('shop.submit_review', product_id=product.id) }}" method="POST">
+                    <div class="form-group">
+                        <label for="id_rating">Rating (1-5)</label>
+                        <select name="rating" id="id_rating" required title="Choose a rating from 1 to 5">
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_comment">Your Review</label>
+                        <textarea name="comment" id="id_comment" placeholder="Your thoughts on this product..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Submit Review</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+    .font-bold { font-weight: 700; }
+    .text-secondary { color: var(--secondary); }
+</style>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Shop - Farm to Home{% endblock %}
+
+{% block content %}
+<div class="shop-container">
+    <aside class="sidebar">
+        <h3>Filters</h3>
+        <form action="{{ url_for('shop.products') }}" method="GET">
+            <div class="filter-group">
+                <label for="id_category">Category</label>
+                <select name="category" id="id_category" title="Filter by category">
+                    <option value="">All</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Grains">Grains</option>
+                    <option value="Dairy">Dairy</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="id_max_price">Max Price ($/kg)</label>
+                <input type="number" id="id_max_price" name="max_price" step="0.5" placeholder="Any">
+            </div>
+            <div class="filter-group">
+                <label for="id_location">Location</label>
+                <input type="text" id="id_location" name="location" placeholder="City or State">
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Apply Filters</button>
+        </form>
+    </aside>
+
+    <div class="main-shop">
+        <h1 class="mb-20">Available Products</h1>
+        <div class="product-grid">
+            {% if products %}
+                {% for product in products %}
+                    <div class="product-card">
+                        {% if product.image_path %}
+                            <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" class="product-image">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&q=80&w=400" alt="Placeholder" class="product-image">
+                        {% endif %}
+                        <div class="product-info">
+                            <span class="category-tag">{{ product.category }}</span>
+                            <h3>{{ product.name }}</h3>
+                            <p class="product-farmer"><i class="fas fa-map-marker-alt"></i> {{ product.farmer.farm_name }}</p>
+                            <p class="product-price">${{ product.price_per_kg }}/kg</p>
+                            <form action="{{ url_for('shop.add_to_cart', product_id=product.id) }}" method="POST">
+                                <button type="submit" class="btn btn-outline w-full">Add to Cart <i class="fas fa-shopping-cart"></i></button>
+                            </form>
+                            <a href="{{ url_for('shop.product_details', product_id=product.id) }}" class="d-block text-center mt-10 text-secondary">More Details</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-results">
+                    <p>No products found matching your filters.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('shop.home') }}" class="nav-brand">
+            <i class="fas fa-seedling"></i> Farm2Home
+        </a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('shop.products') }}">Shop</a></li>
+            <li><a href="{{ url_for('shop.contact') }}">Support</a></li>
+            {% if current_user.is_authenticated %}
+                {% if current_user.role == 'farmer' %}
+                    <li><a href="{{ url_for('farmer.dashboard') }}">Farmer Dashboard</a></li>
+                {% elif current_user.role == 'admin' %}
+                    <li><a href="{{ url_for('admin.dashboard') }}">Admin Dashboard</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('shop.cart') }}"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('auth.logout') }}" class="btn btn-outline">Logout</a></li>
+                <li class="user-greeting-item"><span class="user-greeting">Hi, {{ current_user.name.split(' ')[0] }}</span></li>
+            {% else %}
+                <li><a href="{{ url_for('auth.login') }}">Login</a></li>
+                <li><a href="{{ url_for('auth.register') }}" class="btn btn-primary">Join Now</a></li>
+            {% endif %}
+        </ul>
+        <div class="nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>

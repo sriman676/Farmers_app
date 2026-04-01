@@ -1,0 +1,48 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Your Cart - Farm to Home{% endblock %}
+
+{% block content %}
+<div class="cart-wrapper">
+    <h1 class="mb-30">Your Shopping Cart</h1>
+    <div class="cart-container">
+        <div class="cart-items">
+            {% if items %}
+                {% for item in items %}
+                    <div class="cart-item">
+                        <img src="{{ url_for('static', filename=item.product.image_path) if item.product.image_path else 'https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&q=80&w=100' }}" alt="">
+                        <div class="item-info">
+                            <h3>{{ item.product.name }}</h3>
+                            <p class="text-muted">From: {{ item.product.farmer.farm_name }}</p>
+                        </div>
+                        <div class="item-quantity">
+                            <p>Qty: {{ item.quantity }} kg</p>
+                            <p class="small text-muted">${{ "%.2f"|format(item.product.price_per_kg) }}/kg</p>
+                        </div>
+                        <div class="item-subtotal"><h3>${{ "%.2f"|format(item.product.price_per_kg * item.quantity) }}</h3></div>
+                        <a href="{{ url_for('shop.remove_from_cart', item_id=item.id) }}" class="remove-btn" aria-label="Remove {{ item.product.name }} from cart"><i class="fas fa-trash"></i></a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Your cart is empty. <a href="{{ url_for('shop.products') }}" class="text-secondary">Shop now</a></p>
+            {% endif %}
+        </div>
+        {% if items %}
+        <div class="cart-summary">
+            <h3 class="mb-20">Order Summary</h3>
+            <div class="summary-line"><span>Subtotal</span><span>${{ "%.2f"|format(total) }}</span></div>
+            <div class="summary-line"><span>Delivery Fee</span><span>FREE</span></div>
+            <hr class="mb-15"><div class="summary-line total font-bold"><span>Total</span><span>${{ "%.2f"|format(total) }}</span></div>
+            <a href="{{ url_for('shop.checkout') }}" class="btn btn-primary w-full mt-20">Proceed to Checkout</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+    .font-bold { font-weight: 700; }
+    .text-secondary { color: var(--secondary); }
+</style>
+{% endblock %}

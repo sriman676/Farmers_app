@@ -1,0 +1,68 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Home - Farm to Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Fresh from Farm to Your Home</h1>
+        <p>Support local farmers and get the freshest produce delivered to your doorstep.</p>
+        <div class="hero-btns">
+            <a href="{{ url_for('shop.products') }}" class="btn btn-primary">Shop Now</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-white-outline">Become a Farmer</a>
+        </div>
+    </div>
+</section>
+
+<section class="featured">
+    <div class="section-header mt-50">
+        <h2>Featured Products</h2>
+        <a href="{{ url_for('shop.products') }}" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="product-grid">
+        {% if featured %}
+            {% for product in featured %}
+                <div class="product-card">
+                    {% if product.image_path %}
+                        <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" class="product-image">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&q=80&w=400" alt="Placholder" class="product-image">
+                    {% endif %}
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <p class="product-farmer">By {{ product.farmer.farm_name }}</p>
+                        <p class="product-price">${{ product.price_per_kg }}/kg</p>
+                        <a href="{{ url_for('shop.product_details', product_id=product.id) }}" class="btn btn-primary w-full">View Details</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-products">
+                <i class="fas fa-carrot fa-3x mb-20 d-block text-muted"></i>
+                <p>No products featured yet. Check back soon!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="benefits mt-40">
+    <h2 class="text-center mb-40">Why Buy Direct?</h2>
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <i class="fas fa-shipping-fast fa-2x mb-15 d-block text-secondary"></i>
+            <h3>Farmer Fresh</h3>
+            <p class="text-muted">Harvested today, delivered tomorrow. Pure freshness.</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-handshake fa-2x mb-15 d-block text-secondary"></i>
+            <h3>Fair Prices</h3>
+            <p class="text-muted">No middlemen means more money for farmers and savings for you.</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-leaf fa-2x mb-15 d-block text-secondary"></i>
+            <h3>Sustainable</h3>
+            <p class="text-muted">Reducing carbon footprint by sourcing locally and seasonally.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

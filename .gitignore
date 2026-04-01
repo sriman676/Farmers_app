@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Databases
+instance/
+*.db
+
+# Static/Uploads
+static/uploads/products/*
+static/uploads/id_proofs/*
+!static/uploads/products/.gitkeep
+!static/uploads/id_proofs/.gitkeep
+
+# IDEs
+.vscode/
+.idea/

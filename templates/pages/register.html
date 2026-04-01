@@ -1,0 +1,75 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Register - Farm to Home{% endblock %}
+
+{% block content %}
+<div class="form-container registration-container">
+    <h2 class="text-center mb-25">Join Our Community</h2>
+    <form action="{{ url_for('auth.register') }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="roleSelect">I want to join as a:</label>
+            <select name="role" id="roleSelect" required title="Select your user role">
+                <option value="customer">Customer</option>
+                <option value="farmer">Farmer</option>
+            </select>
+        </div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" name="name" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" name="email" id="email" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="text" name="phone" id="phone" required placeholder="e.g., 9876543210" autocomplete="tel">
+            </div>
+            <div class="form-group">
+                <label for="password">Create Password</label>
+                <input type="password" name="password" id="password" required minlength="6" autocomplete="new-password">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Delivery Address</label>
+            <textarea name="address" id="address" rows="3" required placeholder="Full street address and city"></textarea>
+        </div>
+
+        <!-- Farmer Specific Fields -->
+        <div id="farmerFields" class="d-none pt-20 mt-20 border-top">
+            <h3 class="mb-20">Farm Details</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="farm_name">Farm Name</label>
+                    <input type="text" name="farm_name" id="farm_name">
+                </div>
+                <div class="form-group">
+                    <label for="farm_location">Farm Location</label>
+                    <input type="text" name="farm_location" id="farm_location" placeholder="City or District">
+                </div>
+                <div class="form-group">
+                    <label for="product_type">Primary Produce Type</label>
+                    <input type="text" name="product_type" id="product_type" placeholder="e.g., Organic Vegetables">
+                </div>
+                <div class="form-group">
+                    <label for="id_proof">Upload ID Proof (PDF/Image)</label>
+                    <input type="file" name="id_proof" id="id_proof" title="Upload your ID proof">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full mt-20">Create Account</button>
+    </form>
+    <p class="text-center mt-20">Already have an account? <a href="{{ url_for('auth.login') }}" class="text-secondary">Login here</a></p>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+    .registration-container { max-width: 600px; }
+    .border-top { border-top: 1px solid #ddd; }
+</style>
+{% endblock %}

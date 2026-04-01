@@ -1,0 +1,85 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Admin Dashboard - Farm to Home{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>System Admin Control</h1>
+    <p>Monitor platform growth, approve farmers, and manage users.</p>
+</div>
+
+<div class="dashboard-stats">
+    <div class="stat-card"><h3>Total Users</h3><p>{{ total_users }}</p></div>
+    <div class="stat-card"><h3>Total Orders</h3><p>{{ total_orders }}</p></div>
+    <div class="stat-card"><h3>Platform Revenue</h3><p>${{ "%.2f"|format(revenue) }}</p></div>
+    <div class="stat-card"><h3>Pending Approvals</h3><p>{{ pending|length }}</p></div>
+</div>
+
+<div class="dashboard-sections">
+    <section>
+        <h2>Farmer Approvals</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Farmer/Farm</th>
+                    <th>Location</th>
+                    <th>Produce</th>
+                    <th>ID Proof</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in pending %}
+                <tr>
+                    <td>{{ f.user.name }} ({{ f.farm_name }})</td>
+                    <td>{{ f.farm_location }}</td>
+                    <td>{{ f.product_type }}</td>
+                    <td>
+                        <a href="{{ url_for('static', filename=f.id_proof_path) if f.id_proof_path else '#' }}" 
+                           target="_blank" rel="noopener" aria-label="View ID proof for {{ f.user.name }}">View ID</a>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('admin.approve_farmer', farmer_id=f.id) }}" 
+                           class="btn btn-primary btn-sm" aria-label="Approve farmer {{ f.user.name }}">Approve</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No pending farmer applications.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="mt-40">
+        <h2>Recent Orders</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in recent_orders %}
+                <tr>
+                    <td>#{{ o.id }}</td>
+                    <td>{{ o.customer.name }}</td>
+                    <td>${{ "%.2f"|format(o.total_price) }}</td>
+                    <td>{{ o.status }}</td>
+                    <td>{{ o.created_at.strftime('%Y-%m-%d') }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No orders found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

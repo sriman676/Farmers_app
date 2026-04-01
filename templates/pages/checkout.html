@@ -1,0 +1,52 @@
+{% extends 'layout/base.html' %}
+{% block title %}Checkout - Farm to Home{% endblock %}
+{% block content %}
+<div class="checkout-wrapper">
+    <h1 class="mb-30">Complete Your Order</h1>
+    <form action="{{ url_for('shop.checkout') }}" method="POST">
+        <div class="checkout-container">
+            <div class="checkout-form">
+                <div class="form-section">
+                    <h3 class="mb-20">Delivery Address</h3>
+                    <div class="form-group">
+                        <label for="id_address">Street Address</label>
+                        <textarea id="id_address" name="address" required placeholder="Enter full delivery address">{{ current_user.address }}</textarea>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h3 class="mb-20">Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-card">
+                            <input type="radio" name="payment_method" value="Cash on Delivery" checked>
+                            <span class="payment-info">
+                                <i class="fas fa-truck" aria-hidden="true"></i>
+                                <span>Cash on Delivery</span>
+                            </span>
+                        </label>
+                        <label class="payment-card">
+                            <input type="radio" name="payment_method" value="Online Demo">
+                            <span class="payment-info">
+                                <i class="fas fa-credit-card" aria-hidden="true"></i>
+                                <span>Demo Online Payment</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="cart-summary">
+                <h3 class="mb-20">Order Summary</h3>
+                {% for item in items %}
+                <div class="summary-line"><span>{{ item.quantity }}kg x {{ item.product.name }}</span><span>${{ "%.2f"|format(item.product.price_per_kg * item.quantity) }}</span></div>
+                {% endfor %}
+                <hr class="mt-20 mb-20"><div class="summary-line total font-bold"><span>Total Amount</span><span>${{ "%.2f"|format(total) }}</span></div>
+                <button type="submit" class="btn btn-primary w-full mt-20">Confirm Order</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+{% block head %}
+<style>
+    .font-bold { font-weight: 700; }
+</style>
+{% endblock %}

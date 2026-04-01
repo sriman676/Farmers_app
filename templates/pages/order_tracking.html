@@ -1,0 +1,49 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Track Order - Farm to Home{% endblock %}
+
+{% block content %}
+<div class="tracking-wrapper">
+    <div class="tracking-card">
+        <h1 class="text-center">Order Tracking #{{ order.id }}</h1>
+        <p class="order-date text-center mb-20 text-muted">Placed on {{ order.created_at.strftime('%B %d, %Y') }}</p>
+        <div class="tracking-stepper">
+            <div class="step {{ 'active' if order.status in ['Order Placed', 'Packed', 'Out for Delivery', 'Delivered'] }}">
+                <div class="step-icon" aria-hidden="true"><i class="fas fa-receipt"></i></div>
+                <div class="step-label">Order Placed</div>
+            </div>
+            <div class="step {{ 'active' if order.status in ['Packed', 'Out for Delivery', 'Delivered'] }}">
+                <div class="step-icon" aria-hidden="true"><i class="fas fa-box-open"></i></div>
+                <div class="step-label">Packed by Farmer</div>
+            </div>
+            <div class="step {{ 'active' if order.status in ['Out for Delivery', 'Delivered'] }}">
+                <div class="step-icon" aria-hidden="true"><i class="fas fa-shipping-fast"></i></div>
+                <div class="step-label">Out for Delivery</div>
+            </div>
+            <div class="step {{ 'active' if order.status == 'Delivered' }}">
+                <div class="step-icon" aria-hidden="true"><i class="fas fa-home"></i></div>
+                <div class="step-label">Delivered</div>
+            </div>
+        </div>
+        <div class="order-details mt-40 pt-30 border-top">
+            <div class="section">
+                <h3>Delivery Address</h3>
+                <p>{{ order.delivery_address }}</p>
+            </div>
+            <div class="section">
+                <h3>Bill Summary</h3>
+                <p>Total: <strong>${{ "%.2f"|format(order.total_price) }}</strong> via {{ order.payment_method }}</p>
+            </div>
+        </div>
+        <div class="text-center mt-30">
+            <a href="{{ url_for('shop.products') }}" class="btn btn-outline">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+    .border-top { border-top: 1px solid #eee; }
+</style>
+{% endblock %}

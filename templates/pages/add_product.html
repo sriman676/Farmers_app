@@ -1,0 +1,41 @@
+{% extends 'layout/base.html' %}
+{% block title %}Add Product - Farm to Home{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2 class="mb-20">Add New Product</h2>
+    <form action="{{ url_for('farmer.add_product') }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="id_name">Product Name</label>
+            <input type="text" id="id_name" name="name" required placeholder="e.g. Fresh Carrots">
+        </div>
+        <div class="form-group">
+            <label for="id_desc">Description</label>
+            <textarea id="id_desc" name="description" rows="3" placeholder="Tell customers about your produce..."></textarea>
+        </div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="id_price">Price ($/kg)</label>
+                <input type="number" id="id_price" step="0.01" name="price" required placeholder="0.00">
+            </div>
+            <div class="form-group">
+                <label for="id_qty">Quantity (kg)</label>
+                <input type="number" id="id_qty" step="0.1" name="quantity" required placeholder="0.0">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="id_cat">Category</label>
+            <select id="id_cat" name="category" required title="Select product category">
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Grains">Grains</option>
+                <option value="Dairy">Dairy</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="id_img">Product Image</label>
+            <input type="file" id="id_img" name="image" accept="image/*" title="Upload a clear image of the product">
+        </div>
+        <button type="submit" class="btn btn-primary w-full">List Product</button>
+    </form>
+</div>
+{% endblock %}
